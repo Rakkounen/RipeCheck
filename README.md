@@ -4,7 +4,7 @@
 
 ---
 
-## ✨ Daftar Fitur
+##Daftar Fitur
 
 - **Deteksi Buah & Kematangan Otomatis:** Mengenali jenis buah secara otomatis (`fruit-a0qoy/7`) lalu mengklasifikasikan tingkat kematangannya untuk **Mangga**, **Pisang**, dan **Apel** (*Mentah*, *Setengah Matang*, *Matang*, *Terlalu Matang*, *Busuk*).
 - **Pindai Kamera & Galeri:** Mendukung pengambilan foto langsung dari kamera maupun pemilihan gambar dari galeri.
@@ -15,7 +15,7 @@
 
 ---
 
-## 🛠️ Teknologi yang Digunakan
+##Teknologi yang Digunakan
 
 - **Framework & Bahasa:** Flutter & Dart
 - **AI / Machine Learning:** Roboflow Serverless Hosted API (`fruit-a0qoy/7`, `mango-classification-iwurb/4`, `banana-banana-svcdo/1`, `apple-type/1`)
@@ -24,14 +24,14 @@
 
 ---
 
-## 📌 Versi Flutter & Dart
+##Versi Flutter & Dart
 
 - **Flutter:** `3.47.6` (Channel stable)
 - **Dart SDK:** `^3.13.5`
 
 ---
 
-## 🚀 Cara Instalasi & Menjalankan
+##Cara Instalasi & Menjalankan
 
 1. **Clone repository:**
    ```bash
@@ -55,7 +55,7 @@
 
 ---
 
-## 🧪 Akun Uji (Demo)
+## Akun Uji (Demo)
 
 Anda dapat menggunakan akun demo berikut untuk langsung masuk dan mencoba fitur riwayat (atau mendaftar akun baru langsung dari aplikasi):
 

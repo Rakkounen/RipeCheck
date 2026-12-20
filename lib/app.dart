@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'core/constants/app_constants.dart';
 import 'core/theme/app_theme.dart';
+import 'core/widgets/internet_status_banner.dart';
 import 'features/splash/splash_screen.dart';
 import 'features/onboarding/onboarding_screen.dart';
 import 'features/home/home_screen.dart';
@@ -22,6 +23,8 @@ class RipeCheckApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: AppTheme.lightTheme,
       darkTheme: AppTheme.darkTheme,
+      builder: (context, child) =>
+          InternetStatusBanner(child: child ?? const SizedBox.shrink()),
       initialRoute: '/splash',
       routes: {
         '/splash': (context) => const SplashScreen(),

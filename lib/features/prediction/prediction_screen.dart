@@ -1,5 +1,7 @@
 import 'dart:io';
+
 import 'package:flutter/material.dart';
+
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_radius.dart';
 import '../../core/theme/app_spacing.dart';
@@ -28,14 +30,14 @@ class PredictionScreen extends StatelessWidget {
     final fruit = fruitName.toLowerCase().trim();
     final status = ripenessStatus.toLowerCase().trim();
 
-    if (status.contains('tidak terdeteksi') || status.contains('tidak meyakinkan')) {
+    if (status.contains('tidak terdeteksi') ||
+        status.contains('tidak meyakinkan')) {
       return {
         'actionAdvice':
             'Buah $fruitName terdeteksi, namun model klasifikasi kematangan khusus untuk buah ini belum tersedia atau hasil belum meyakinkan.',
         'storage':
             'Simpan $fruitName di tempat sejuk, kering, dan bersih sesuai kondisi fisik buah.',
-        'shelfLife':
-            'Periksa tekstur dan aroma buah secara berkala untuk memastikan kesegarannya.',
+        'shelfLife': 'Periksa tekstur dan aroma buah secara berkala untuk memastikan kesegarannya.',
       };
     }
 
@@ -51,24 +53,23 @@ class PredictionScreen extends StatelessWidget {
     if (fruit.contains('apel')) {
       if (status.contains('terlalu matang')) {
         return {
-          'actionAdvice':
-              'Apel sudah terlalu matang dan teksturnya mulai lunak. Sebaiknya segera dikonsumsi atau diolah menjadi jus, selai, atau pai apel.',
-          'storage': 'Simpan di laci kulkas (1°C - 4°C) dan pisahkan dari buah lain.',
+          'actionAdvice': 'Apel sudah terlalu matang dan teksturnya mulai lunak. Sebaiknya segera dikonsumsi atau diolah menjadi jus, selai, atau pai apel.',
+          'storage':
+              'Simpan di laci kulkas (1°C - 4°C) dan pisahkan dari buah lain.',
           'shelfLife': '1 - 2 hari di suhu ruang, hingga 4 hari di kulkas.',
         };
       } else if (status.contains('mentah')) {
         return {
-          'actionAdvice':
-              'Apel masih mentah, rasanya cenderung asam dan sangat keras. Diamkan beberapa hari jika ingin rasa lebih manis.',
+          'actionAdvice': 'Apel masih mentah, rasanya cenderung asam dan sangat keras. Diamkan beberapa hari jika ingin rasa lebih manis.',
           'storage': 'Simpan di suhu ruang yang sejuk dan kering hingga matang optimal.',
           'shelfLife': '7 - 14 hari pada suhu ruang.',
         };
       } else {
         return {
-          'actionAdvice':
-              'Siap dikonsumsi langsung! Apel sudah matang sempurna, renyah, dan manis. Cocok dimakan segar, dibuat salad, atau jus.',
+          'actionAdvice': 'Siap dikonsumsi langsung! Apel sudah matang sempurna, renyah, dan manis. Cocok dimakan segar, dibuat salad, atau jus.',
           'storage': 'Simpan di laci kulkas (1°C - 4°C) agar kerenyahan dan kesegarannya terjaga.',
-          'shelfLife': '5 - 7 hari di suhu ruang, hingga 3 - 4 minggu di dalam kulkas.',
+          'shelfLife':
+              '5 - 7 hari di suhu ruang, hingga 3 - 4 minggu di dalam kulkas.',
         };
       }
     }
@@ -76,29 +77,26 @@ class PredictionScreen extends StatelessWidget {
     if (fruit.contains('pisang')) {
       if (status.contains('terlalu matang')) {
         return {
-          'actionAdvice':
-              'Pisang sangat manis dan teksturnya sangat lembut. Cocok langsung dimakan atau diolah menjadi banana bread, smoothie, atau gorengan.',
+          'actionAdvice': 'Pisang sangat manis dan teksturnya sangat lembut. Cocok langsung dimakan atau diolah menjadi banana bread, smoothie, atau gorengan.',
           'storage': 'Simpan di kulkas agar pematangan melambat, atau kupas dan bekukan di freezer.',
           'shelfLife': '1 - 2 hari di suhu ruang, hingga 5 hari di kulkas.',
         };
       } else if (status.contains('setengah')) {
         return {
-          'actionAdvice':
-              'Pisang hampir matang sempurna. Diamkan 1 hari di suhu ruang untuk rasa yang lebih manis dan lembut.',
-          'storage': 'Gantung atau letakkan di suhu ruang terbuka, hindari kulkas.',
+          'actionAdvice': 'Pisang hampir matang sempurna. Diamkan 1 hari di suhu ruang untuk rasa yang lebih manis dan lembut.',
+          'storage':
+              'Gantung atau letakkan di suhu ruang terbuka, hindari kulkas.',
           'shelfLife': '3 - 5 hari menuju kematangan puncak.',
         };
       } else if (status.contains('mentah')) {
         return {
-          'actionAdvice':
-              'Pisang masih mentah dan bergetah. Belum cocok dimakan langsung, namun bisa diolah menjadi keripik pisang atau direbus.',
+          'actionAdvice': 'Pisang masih mentah dan bergetah. Belum cocok dimakan langsung, namun bisa diolah menjadi keripik pisang atau direbus.',
           'storage': 'Simpan di suhu ruang atau bungkus dengan kertas untuk mempercepat pematangan.',
           'shelfLife': '4 - 7 hari sebelum matang sempurna.',
         };
       } else {
         return {
-          'actionAdvice':
-              'Siap dikonsumsi langsung! Pisang sudah matang dengan rasa manis alami dan tekstur lembut. Nikmat dimakan segar atau sebagai campuran oat dan smoothie.',
+          'actionAdvice': 'Siap dikonsumsi langsung! Pisang sudah matang dengan rasa manis alami dan tekstur lembut. Nikmat dimakan segar atau sebagai campuran oat dan smoothie.',
           'storage': 'Simpan di suhu ruang yang sejuk dan tidak terkena sinar matahari langsung.',
           'shelfLife': '2 - 4 hari pada suhu ruang.',
         };
@@ -108,31 +106,29 @@ class PredictionScreen extends StatelessWidget {
     if (fruit.contains('mangga')) {
       if (status.contains('terlalu matang')) {
         return {
-          'actionAdvice':
-              'Mangga sangat manis dan sangat lunak. Segera konsumsi atau olah menjadi jus, smoothie, atau puding mangga.',
-          'storage': 'Simpan di lemari es (7°C - 10°C) dan konsumsi secepatnya.',
+          'actionAdvice': 'Mangga sangat manis dan sangat lunak. Segera konsumsi atau olah menjadi jus, smoothie, atau puding mangga.',
+          'storage':
+              'Simpan di lemari es (7°C - 10°C) dan konsumsi secepatnya.',
           'shelfLife': '1 - 2 hari di suhu ruang, hingga 3 hari di kulkas.',
         };
       } else if (status.contains('setengah')) {
         return {
-          'actionAdvice':
-              'Biarkan 1-2 hari lagi pada suhu ruang agar mencapai kematangan manis sempurna. Bisa juga dinikmati bagi yang suka rasa manis segar sedikit asam.',
+          'actionAdvice': 'Biarkan 1-2 hari lagi pada suhu ruang agar mencapai kematangan manis sempurna. Bisa juga dinikmati bagi yang suka rasa manis segar sedikit asam.',
           'storage': 'Simpan di suhu ruang terbuka (25°C). Jangan langsung dimasukkan ke kulkas agar pematangan tidak terhenti.',
           'shelfLife': '3 - 5 hari menuju kematangan puncak.',
         };
       } else if (status.contains('mentah')) {
         return {
-          'actionAdvice':
-              'Jangan langsung dikonsumsi sebagai buah manis karena masih asam dan keras. Sangat cocok diolah menjadi rujak, asinan, atau sambal mangga.',
+          'actionAdvice': 'Jangan langsung dikonsumsi sebagai buah manis karena masih asam dan keras. Sangat cocok diolah menjadi rujak, asinan, atau sambal mangga.',
           'storage': 'Peram di suhu ruang dalam wadah tertutup kertas atau beras untuk mempercepat kematangan alami.',
           'shelfLife': '5 - 8 hari sebelum siap matang sempurna.',
         };
       } else {
         return {
-          'actionAdvice':
-              'Siap dikonsumsi langsung! Mangga sudah matang, manis, dan lembut. Sangat nikmat disajikan segar atau sebagai jus.',
+          'actionAdvice': 'Siap dikonsumsi langsung! Mangga sudah matang, manis, dan lembut. Sangat nikmat disajikan segar atau sebagai jus.',
           'storage': 'Simpan di lemari es (7°C - 10°C) agar kesegaran dan rasa manisnya bertahan lebih lama.',
-          'shelfLife': '2 - 4 hari pada suhu ruang, hingga 7 hari di dalam kulkas.',
+          'shelfLife':
+              '2 - 4 hari pada suhu ruang, hingga 7 hari di dalam kulkas.',
         };
       }
     }
@@ -165,12 +161,16 @@ class PredictionScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // Ambil arguments jika dilewatkan lewat Navigator.pushNamed
-    final args = ModalRoute.of(context)?.settings.arguments as Map<String, dynamic>?;
+    final args =
+        ModalRoute.of(context)?.settings.arguments as Map<String, dynamic>?;
     final effectiveFruitName = args?['fruitName'] as String? ?? fruitName;
-    final effectiveRipeness = args?['ripenessStatus'] as String? ?? ripenessStatus;
-    final effectiveConfidence = (args?['confidence'] as num?)?.toDouble() ?? confidence;
+    final effectiveRipeness =
+        args?['ripenessStatus'] as String? ?? ripenessStatus;
+    final effectiveConfidence =
+        (args?['confidence'] as num?)?.toDouble() ?? confidence;
     final effectiveIsConfident = (args?['isConfident'] as bool?) ?? isConfident;
-    final effectiveHistorySaved = (args?['historySaved'] as bool?) ?? historySaved;
+    final effectiveHistorySaved =
+        (args?['historySaved'] as bool?) ?? historySaved;
     final effectiveImagePath = args?['imagePath'] as String? ?? imagePath;
 
     final advice = _getFruitAdvice(effectiveFruitName, effectiveRipeness);
@@ -178,9 +178,7 @@ class PredictionScreen extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: AppColors.background,
-      appBar: AppBar(
-        title: const Text('Hasil Prediksi AI'),
-      ),
+      appBar: AppBar(title: const Text('Hasil Prediksi AI')),
       body: SafeArea(
         child: Padding(
           padding: AppSpacing.screenPadding,
@@ -191,7 +189,8 @@ class PredictionScreen extends StatelessWidget {
                 child: ListView(
                   children: [
                     // Tampilan Foto Nyata Hasil Scan / Galeri
-                    if (effectiveImagePath != null && File(effectiveImagePath).existsSync()) ...[
+                    if (effectiveImagePath != null &&
+                        File(effectiveImagePath).existsSync()) ...[
                       Container(
                         height: 220,
                         width: double.infinity,
@@ -250,56 +249,67 @@ class PredictionScreen extends StatelessWidget {
                           if (!effectiveIsConfident) ...[
                             Container(
                               padding: const EdgeInsets.all(AppSpacing.sm),
-                              margin: const EdgeInsets.only(bottom: AppSpacing.md),
+                              margin: const EdgeInsets.only(
+                                bottom: AppSpacing.md,
+                              ),
                               decoration: BoxDecoration(
                                 color: const Color(0xFFFFF7ED),
                                 borderRadius: AppRadius.smRadius,
-                                border: Border.all(color: const Color(0xFFFDBA74)),
+                                border: Border.all(
+                                  color: const Color(0xFFFDBA74),
+                                ),
                               ),
                               child: Row(
                                 children: [
-                                  const Icon(Icons.info_outline, color: Color(0xFFC2410C), size: 20),
+                                  const Icon(
+                                    Icons.info_outline,
+                                    color: Color(0xFFC2410C),
+                                    size: 20,
+                                  ),
                                   const SizedBox(width: AppSpacing.xs),
                                   Expanded(
                                     child: Text(
                                       'Foto belum dapat dianalisis dengan yakin. Silakan ambil foto ulang dengan pencahayaan yang lebih baik.',
-                                      style: theme.textTheme.bodySmall?.copyWith(
-                                        color: const Color(0xFF9A3412),
-                                        fontWeight: FontWeight.w500,
-                                      ),
+                                      style: theme.textTheme.bodySmall
+                                          ?.copyWith(
+                                            color: const Color(0xFF9A3412),
+                                            fontWeight: FontWeight.w500,
+                                          ),
                                     ),
                                   ),
                                 ],
                               ),
                             ),
                           ],
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Expanded(
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      effectiveFruitName,
-                                      style: theme.textTheme.headlineMedium?.copyWith(
-                                        fontWeight: FontWeight.w700,
-                                        color: AppColors.textCharcoal,
-                                      ),
-                                    ),
-                                    const SizedBox(height: AppSpacing.xxs),
-                                    Text(
-                                      'Tingkat Kepercayaan ${(effectiveConfidence * 100).toStringAsFixed(1)}%',
-                                      style: theme.textTheme.bodySmall?.copyWith(
-                                        fontWeight: FontWeight.w600,
-                                        color: AppColors.primary,
-                                      ),
-                                    ),
-                                  ],
+                              Text(
+                                effectiveFruitName,
+                                style: theme.textTheme.headlineMedium?.copyWith(
+                                  fontWeight: FontWeight.w700,
+                                  color: AppColors.textCharcoal,
                                 ),
                               ),
-                              RipenessChip.fromString(effectiveRipeness, isLarge: true),
+                              const SizedBox(height: AppSpacing.xxs),
+                              Wrap(
+                                spacing: AppSpacing.sm,
+                                runSpacing: AppSpacing.xxs,
+                                crossAxisAlignment: WrapCrossAlignment.center,
+                                children: [
+                                  Text(
+                                    'Tingkat Kepercayaan ${(effectiveConfidence * 100).toStringAsFixed(1)}%',
+                                    style: theme.textTheme.bodySmall?.copyWith(
+                                      fontWeight: FontWeight.w600,
+                                      color: AppColors.primary,
+                                    ),
+                                  ),
+                                  RipenessChip.fromString(
+                                    effectiveRipeness,
+                                    isLarge: true,
+                                  ),
+                                ],
+                              ),
                             ],
                           ),
                           const SizedBox(height: AppSpacing.md),
@@ -315,11 +325,13 @@ class PredictionScreen extends StatelessWidget {
                                 color: AppColors.primary,
                               ),
                               const SizedBox(width: AppSpacing.xs),
-                              Text(
-                                'Saran Penyajian & Tindakan',
-                                style: theme.textTheme.titleSmall?.copyWith(
-                                  fontWeight: FontWeight.w700,
-                                  color: AppColors.textCharcoal,
+                              Expanded(
+                                child: Text(
+                                  'Saran Penyajian & Tindakan',
+                                  style: theme.textTheme.titleSmall?.copyWith(
+                                    fontWeight: FontWeight.w700,
+                                    color: AppColors.textCharcoal,
+                                  ),
                                 ),
                               ),
                             ],
@@ -349,13 +361,19 @@ class PredictionScreen extends StatelessWidget {
                       child: Column(
                         children: [
                           ListTile(
-                            leading: const Icon(Icons.kitchen_outlined, color: AppColors.secondary),
+                            leading: const Icon(
+                              Icons.kitchen_outlined,
+                              color: AppColors.secondary,
+                            ),
                             title: const Text('Saran Penyimpanan'),
                             subtitle: Text(advice['storage']!),
                           ),
                           const Divider(),
                           ListTile(
-                            leading: const Icon(Icons.hourglass_bottom_rounded, color: AppColors.secondary),
+                            leading: const Icon(
+                              Icons.hourglass_bottom_rounded,
+                              color: AppColors.secondary,
+                            ),
                             title: const Text('Perkiraan Masa Simpan'),
                             subtitle: Text(advice['shelfLife']!),
                           ),

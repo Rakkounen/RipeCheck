@@ -1,11 +1,15 @@
 import 'dart:convert';
 import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:internet_connection_checker_plus/internet_connection_checker_plus.dart';
+
 import '../../core/constants/app_constants.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_radius.dart';
 import '../../core/theme/app_spacing.dart';
+import '../../core/utils/scan_error_message.dart';
 import '../../core/widgets/custom_button.dart';
 import '../../core/widgets/ripeness_chip.dart';
 import '../../data/models/fruit_prediction_model.dart';
@@ -64,6 +68,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   /// Membuka native photo picker dari galeri dan menjalankan analisis nyata
   Future<void> _pickFromGallery() async {
+    var isAnalyzing = false;
     try {
       final XFile? image = await _imagePicker.pickImage(
         source: ImageSource.gallery,
@@ -82,7 +87,10 @@ class _HomeScreenState extends State<HomeScreen> {
               SizedBox(
                 width: 18,
                 height: 18,
-                child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
+                child: CircularProgressIndicator(
+                  strokeWidth: 2,
+                  color: Colors.white,
+                ),
               ),
               SizedBox(width: 12),
               Text('Menganalisis kematangan foto dengan AI...'),
@@ -92,6 +100,7 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
       );
 
+      isAnalyzing = true;
       final result = await TFLiteService().predictImage(image.path);
       final fruitName = result['fruitName'] as String;
       final ripenessStatus = result['ripenessStatus'] as String;
@@ -132,22 +141,40 @@ class _HomeScreenState extends State<HomeScreen> {
       if (mounted) _loadRecentScans();
     } catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Gagal menganalisis foto dari galeri: $e')),
-      );
+      final message = isAnalyzing
+          ? await getScanErrorMessage(
+              'Gagal menganalisis foto dari galeri: $e',
+              hasInternetAccess: () => InternetConnection().hasInternetAccess,
+            )
+          : 'Gagal menganalisis foto dari galeri: $e';
+      if (!mounted) return;
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(message)));
     }
   }
 
   String _formatDate(DateTime date) {
     final now = DateTime.now();
-    if (date.year == now.year && date.month == now.month && date.day == now.day) {
+    if (date.year == now.year &&
+        date.month == now.month &&
+        date.day == now.day) {
       final hour = date.hour.toString().padLeft(2, '0');
       final minute = date.minute.toString().padLeft(2, '0');
       return 'Hari ini, $hour:$minute';
     }
     const months = [
-      'Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun',
-      'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'
+      'Jan',
+      'Feb',
+      'Mar',
+      'Apr',
+      'Mei',
+      'Jun',
+      'Jul',
+      'Agu',
+      'Sep',
+      'Okt',
+      'Nov',
+      'Des',
     ];
     return '${date.day} ${months[date.month - 1]} ${date.year}';
   }
@@ -169,11 +196,8 @@ class _HomeScreenState extends State<HomeScreen> {
                 width: 34,
                 height: 34,
                 fit: BoxFit.cover,
-                errorBuilder: (context, error, stackTrace) => const Icon(
-                  Icons.eco,
-                  color: AppColors.primary,
-                  size: 28,
-                ),
+                errorBuilder: (context, error, stackTrace) =>
+                    const Icon(Icons.eco, color: AppColors.primary, size: 28),
               ),
             ),
             const SizedBox(width: AppSpacing.sm),
@@ -245,7 +269,9 @@ class _HomeScreenState extends State<HomeScreen> {
                       if (mounted) _loadRecentScans();
                     },
                     style: TextButton.styleFrom(
-                      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xs),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: AppSpacing.xs,
+                      ),
                       minimumSize: const Size(48, 36),
                     ),
                     child: const Text('Lihat Semua'),
@@ -279,7 +305,10 @@ class _HomeScreenState extends State<HomeScreen> {
                       color: AppColors.surfaceMuted,
                       borderRadius: AppRadius.smRadius,
                     ),
-                    child: const Icon(Icons.menu_book_outlined, color: AppColors.primary),
+                    child: const Icon(
+                      Icons.menu_book_outlined,
+                      color: AppColors.primary,
+                    ),
                   ),
                   title: Text(
                     'Panduan Buah',
@@ -292,7 +321,11 @@ class _HomeScreenState extends State<HomeScreen> {
                     'Katalog karakteristik kematangan buah',
                     style: theme.textTheme.bodySmall,
                   ),
-                  trailing: const Icon(Icons.chevron_right, size: 20, color: AppColors.textMuted),
+                  trailing: const Icon(
+                    Icons.chevron_right,
+                    size: 20,
+                    color: AppColors.textMuted,
+                  ),
                   onTap: () => Navigator.pushNamed(context, '/fruit_guide'),
                 ),
               ),
@@ -363,7 +396,9 @@ class _HomeScreenState extends State<HomeScreen> {
           children: [
             Text(
               _historyError!,
-              style: theme.textTheme.bodySmall?.copyWith(color: AppColors.error),
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: AppColors.error,
+              ),
             ),
             const SizedBox(height: AppSpacing.xs),
             TextButton(
@@ -378,7 +413,10 @@ class _HomeScreenState extends State<HomeScreen> {
     if (_recentScans.isEmpty) {
       // Empty state sesuai spesifikasi: teks 'Belum ada pemindaian' dan ajakan tanpa ilustrasi
       return Container(
-        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg, vertical: AppSpacing.xl),
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppSpacing.lg,
+          vertical: AppSpacing.xl,
+        ),
         decoration: BoxDecoration(
           color: AppColors.surface,
           borderRadius: AppRadius.mdRadius,
@@ -445,10 +483,14 @@ class _HomeScreenState extends State<HomeScreen> {
         child: item.imagePath.isNotEmpty && File(item.imagePath).existsSync()
             ? Image.file(File(item.imagePath), fit: BoxFit.cover)
             : (item.imageBase64 != null && item.imageBase64!.isNotEmpty)
-                ? Image.memory(base64Decode(item.imageBase64!), fit: BoxFit.cover)
-                : const Center(
-                    child: Icon(Icons.eco_outlined, color: AppColors.primary, size: 28),
-                  ),
+            ? Image.memory(base64Decode(item.imageBase64!), fit: BoxFit.cover)
+            : const Center(
+                child: Icon(
+                  Icons.eco_outlined,
+                  color: AppColors.primary,
+                  size: 28,
+                ),
+              ),
       ),
       title: Text(
         item.fruitName,
@@ -461,9 +503,7 @@ class _HomeScreenState extends State<HomeScreen> {
         padding: const EdgeInsets.only(top: AppSpacing.xs),
         child: Row(
           children: [
-            Flexible(
-              child: RipenessChip.fromString(item.ripenessStatus),
-            ),
+            Flexible(child: RipenessChip.fromString(item.ripenessStatus)),
             const SizedBox(width: AppSpacing.xs),
             Text(
               _formatDate(item.createdAt),
@@ -474,15 +514,23 @@ class _HomeScreenState extends State<HomeScreen> {
           ],
         ),
       ),
-      trailing: const Icon(Icons.chevron_right, size: 20, color: AppColors.textMuted),
+      trailing: const Icon(
+        Icons.chevron_right,
+        size: 20,
+        color: AppColors.textMuted,
+      ),
       onTap: () {
         // Ketuk baris riwayat membuka Detail Riwayat (D8)
-        Navigator.pushNamed(context, '/prediction', arguments: {
-          'fruitName': item.fruitName,
-          'ripenessStatus': item.ripenessStatus,
-          'confidence': item.confidence,
-          'imagePath': item.imagePath,
-        });
+        Navigator.pushNamed(
+          context,
+          '/prediction',
+          arguments: {
+            'fruitName': item.fruitName,
+            'ripenessStatus': item.ripenessStatus,
+            'confidence': item.confidence,
+            'imagePath': item.imagePath,
+          },
+        );
       },
     );
   }

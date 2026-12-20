@@ -1,10 +1,14 @@
 import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:internet_connection_checker_plus/internet_connection_checker_plus.dart';
+
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_radius.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/utils/app_logger.dart';
+import '../../core/utils/scan_error_message.dart';
 import '../../core/widgets/app_state_views.dart';
 import '../../core/widgets/custom_button.dart';
 import '../../data/models/fruit_prediction_model.dart';
@@ -115,9 +119,13 @@ class _ScannerScreenState extends State<ScannerScreen> {
       );
     } catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Gagal menganalisis citra: $e')),
+      final message = await getScanErrorMessage(
+        'Gagal menganalisis citra: $e',
+        hasInternetAccess: () => InternetConnection().hasInternetAccess,
       );
+      if (!mounted) return;
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(message)));
     }
   }
 
@@ -127,9 +135,7 @@ class _ScannerScreenState extends State<ScannerScreen> {
 
     return Scaffold(
       backgroundColor: AppColors.background,
-      appBar: AppBar(
-        title: const Text('Pindai Buah Asli'),
-      ),
+      appBar: AppBar(title: const Text('Pindai Buah Asli')),
       body: SafeArea(
         child: Padding(
           padding: AppSpacing.screenPadding,
@@ -149,7 +155,10 @@ class _ScannerScreenState extends State<ScannerScreen> {
                 child: Center(
                   child: Container(
                     width: double.infinity,
-                    constraints: const BoxConstraints(maxWidth: 340, maxHeight: 380),
+                    constraints: const BoxConstraints(
+                      maxWidth: 340,
+                      maxHeight: 380,
+                    ),
                     decoration: BoxDecoration(
                       color: AppColors.surface,
                       borderRadius: AppRadius.lgRadius,

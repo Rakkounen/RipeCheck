@@ -1,15 +1,10 @@
 import 'package:flutter/material.dart';
+
 import '../theme/app_colors.dart';
 import '../theme/app_radius.dart';
 import '../theme/app_spacing.dart';
 
-enum RipenessLevel {
-  ripe,
-  unripe,
-  overripe,
-  rotten,
-  unknown,
-}
+enum RipenessLevel { ripe, unripe, overripe, rotten, unknown }
 
 /// Reusable Widget: RipenessChip (C2 requirement)
 /// Status kematangan memakai chip berisi ikon dan teks.
@@ -36,17 +31,17 @@ class RipenessChip extends StatelessWidget {
       level = RipenessLevel.overripe;
     } else if (lower.contains('unripe') || lower.contains('mentah')) {
       level = RipenessLevel.unripe;
-    } else if (lower.contains('setengah matang') || lower.contains('half ripe')) {
+    } else if (lower.contains('setengah matang') ||
+        lower.contains('half ripe')) {
       level = RipenessLevel.overripe;
-    } else if (lower.contains('ripe') || lower.contains('fresh') || lower.contains('matang') || lower.contains('segar')) {
+    } else if (lower.contains('ripe') ||
+        lower.contains('fresh') ||
+        lower.contains('matang') ||
+        lower.contains('segar')) {
       level = RipenessLevel.ripe;
     }
 
-    return RipenessChip(
-      label: rawText,
-      level: level,
-      isLarge: isLarge,
-    );
+    return RipenessChip(label: rawText, level: level, isLarge: isLarge);
   }
 
   IconData _getIconForLevel(RipenessLevel level) {
@@ -88,11 +83,19 @@ class RipenessChip extends StatelessWidget {
             color: AppColors.textCharcoal,
           ),
           SizedBox(width: isLarge ? AppSpacing.xs + 2 : AppSpacing.xs),
-          Text(
-            label,
-            style: (isLarge ? theme.textTheme.labelLarge : theme.textTheme.labelMedium)?.copyWith(
-              color: AppColors.textCharcoal,
-              fontWeight: FontWeight.w600,
+          Flexible(
+            child: Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style:
+                  (isLarge
+                          ? theme.textTheme.labelLarge
+                          : theme.textTheme.labelMedium)
+                      ?.copyWith(
+                        color: AppColors.textCharcoal,
+                        fontWeight: FontWeight.w600,
+                      ),
             ),
           ),
         ],

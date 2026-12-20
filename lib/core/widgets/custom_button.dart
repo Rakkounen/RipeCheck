@@ -1,13 +1,10 @@
 import 'package:flutter/material.dart';
+
 import '../theme/app_colors.dart';
 import '../theme/app_radius.dart';
 import '../theme/app_spacing.dart';
 
-enum ButtonVariant {
-  primary,
-  secondary,
-  destructive,
-}
+enum ButtonVariant { primary, secondary, destructive }
 
 /// Standardized App Button adhering to C2, C3, and C4:
 /// - Minimum interactive height >= 48px (Touch Target Rule)
@@ -90,11 +87,15 @@ class AppButton extends StatelessWidget {
         children: [
           Icon(icon, size: 20, color: foregroundColor),
           const SizedBox(width: AppSpacing.sm),
-          Text(
-            text,
-            style: theme.textTheme.labelLarge?.copyWith(
-              color: foregroundColor,
-              fontWeight: FontWeight.w600,
+          Flexible(
+            child: Text(
+              text,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: theme.textTheme.labelLarge?.copyWith(
+                color: foregroundColor,
+                fontWeight: FontWeight.w600,
+              ),
             ),
           ),
         ],
@@ -114,7 +115,9 @@ class AppButton extends StatelessWidget {
       width: isFullWidth ? double.infinity : null,
       height: AppSpacing.minTouchTarget,
       child: Material(
-        color: onPressed == null ? backgroundColor.withValues(alpha: 0.5) : backgroundColor,
+        color: onPressed == null
+            ? backgroundColor.withValues(alpha: 0.5)
+            : backgroundColor,
         shape: RoundedRectangleBorder(
           borderRadius: AppRadius.mdRadius,
           side: borderSide,

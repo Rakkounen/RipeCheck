@@ -24,31 +24,140 @@ class PredictionScreen extends StatelessWidget {
     this.imagePath,
   });
 
-  Map<String, String> _getFruitAdvice(String ripenessStatus) {
-    final status = ripenessStatus.toLowerCase();
-    if (status.contains('matang') && !status.contains('setengah')) {
+  Map<String, String> _getFruitAdvice(String fruitName, String ripenessStatus) {
+    final fruit = fruitName.toLowerCase().trim();
+    final status = ripenessStatus.toLowerCase().trim();
+
+    if (status.contains('tidak terdeteksi') || status.contains('tidak meyakinkan')) {
       return {
-        'actionAdvice': 'Siap dikonsumsi langsung! Mangga Harumanis sudah manis dan lembut. Sangat nikmat disajikan segar atau sebagai jus.',
-        'storage': 'Simpan di lemari es (7°C - 10°C) agar kesegaran dan rasa manisnya bertahan lebih lama.',
-        'shelfLife': '2 - 4 hari pada suhu ruang, hingga 7 hari di dalam kulkas.',
+        'actionAdvice':
+            'Buah $fruitName terdeteksi, namun model klasifikasi kematangan khusus untuk buah ini belum tersedia atau hasil belum meyakinkan.',
+        'storage':
+            'Simpan $fruitName di tempat sejuk, kering, dan bersih sesuai kondisi fisik buah.',
+        'shelfLife':
+            'Periksa tekstur dan aroma buah secara berkala untuk memastikan kesegarannya.',
       };
-    } else if (status.contains('setengah')) {
+    }
+
+    if (status.contains('busuk')) {
       return {
-        'actionAdvice': 'Biarkan 1-2 hari lagi pada suhu ruang agar mencapai kematangan manis sempurna. Atau bisa dinikmati bagi yang suka rasa manis segar sedikit asam.',
-        'storage': 'Simpan di suhu ruang terbuka (25°C). Jangan langsung dimasukkan ke kulkas agar pematangan tidak terhenti.',
-        'shelfLife': '3 - 5 hari menuju kematangan puncak.',
+        'actionAdvice':
+            'Buah $fruitName sudah tidak layak konsumsi karena telah busuk atau rusak. Segera pisahkan agar tidak mencemari buah lainnya.',
+        'storage': 'Jangan dikonsumsi atau disimpan kembali.',
+        'shelfLife': 'Sudah melewati masa segar layak konsumsi.',
       };
-    } else if (status.contains('mentah')) {
+    }
+
+    if (fruit.contains('apel')) {
+      if (status.contains('terlalu matang')) {
+        return {
+          'actionAdvice':
+              'Apel sudah terlalu matang dan teksturnya mulai lunak. Sebaiknya segera dikonsumsi atau diolah menjadi jus, selai, atau pai apel.',
+          'storage': 'Simpan di laci kulkas (1°C - 4°C) dan pisahkan dari buah lain.',
+          'shelfLife': '1 - 2 hari di suhu ruang, hingga 4 hari di kulkas.',
+        };
+      } else if (status.contains('mentah')) {
+        return {
+          'actionAdvice':
+              'Apel masih mentah, rasanya cenderung asam dan sangat keras. Diamkan beberapa hari jika ingin rasa lebih manis.',
+          'storage': 'Simpan di suhu ruang yang sejuk dan kering hingga matang optimal.',
+          'shelfLife': '7 - 14 hari pada suhu ruang.',
+        };
+      } else {
+        return {
+          'actionAdvice':
+              'Siap dikonsumsi langsung! Apel sudah matang sempurna, renyah, dan manis. Cocok dimakan segar, dibuat salad, atau jus.',
+          'storage': 'Simpan di laci kulkas (1°C - 4°C) agar kerenyahan dan kesegarannya terjaga.',
+          'shelfLife': '5 - 7 hari di suhu ruang, hingga 3 - 4 minggu di dalam kulkas.',
+        };
+      }
+    }
+
+    if (fruit.contains('pisang')) {
+      if (status.contains('terlalu matang')) {
+        return {
+          'actionAdvice':
+              'Pisang sangat manis dan teksturnya sangat lembut. Cocok langsung dimakan atau diolah menjadi banana bread, smoothie, atau gorengan.',
+          'storage': 'Simpan di kulkas agar pematangan melambat, atau kupas dan bekukan di freezer.',
+          'shelfLife': '1 - 2 hari di suhu ruang, hingga 5 hari di kulkas.',
+        };
+      } else if (status.contains('setengah')) {
+        return {
+          'actionAdvice':
+              'Pisang hampir matang sempurna. Diamkan 1 hari di suhu ruang untuk rasa yang lebih manis dan lembut.',
+          'storage': 'Gantung atau letakkan di suhu ruang terbuka, hindari kulkas.',
+          'shelfLife': '3 - 5 hari menuju kematangan puncak.',
+        };
+      } else if (status.contains('mentah')) {
+        return {
+          'actionAdvice':
+              'Pisang masih mentah dan bergetah. Belum cocok dimakan langsung, namun bisa diolah menjadi keripik pisang atau direbus.',
+          'storage': 'Simpan di suhu ruang atau bungkus dengan kertas untuk mempercepat pematangan.',
+          'shelfLife': '4 - 7 hari sebelum matang sempurna.',
+        };
+      } else {
+        return {
+          'actionAdvice':
+              'Siap dikonsumsi langsung! Pisang sudah matang dengan rasa manis alami dan tekstur lembut. Nikmat dimakan segar atau sebagai campuran oat dan smoothie.',
+          'storage': 'Simpan di suhu ruang yang sejuk dan tidak terkena sinar matahari langsung.',
+          'shelfLife': '2 - 4 hari pada suhu ruang.',
+        };
+      }
+    }
+
+    if (fruit.contains('mangga')) {
+      if (status.contains('terlalu matang')) {
+        return {
+          'actionAdvice':
+              'Mangga sangat manis dan sangat lunak. Segera konsumsi atau olah menjadi jus, smoothie, atau puding mangga.',
+          'storage': 'Simpan di lemari es (7°C - 10°C) dan konsumsi secepatnya.',
+          'shelfLife': '1 - 2 hari di suhu ruang, hingga 3 hari di kulkas.',
+        };
+      } else if (status.contains('setengah')) {
+        return {
+          'actionAdvice':
+              'Biarkan 1-2 hari lagi pada suhu ruang agar mencapai kematangan manis sempurna. Bisa juga dinikmati bagi yang suka rasa manis segar sedikit asam.',
+          'storage': 'Simpan di suhu ruang terbuka (25°C). Jangan langsung dimasukkan ke kulkas agar pematangan tidak terhenti.',
+          'shelfLife': '3 - 5 hari menuju kematangan puncak.',
+        };
+      } else if (status.contains('mentah')) {
+        return {
+          'actionAdvice':
+              'Jangan langsung dikonsumsi sebagai buah manis karena masih asam dan keras. Sangat cocok diolah menjadi rujak, asinan, atau sambal mangga.',
+          'storage': 'Peram di suhu ruang dalam wadah tertutup kertas atau beras untuk mempercepat kematangan alami.',
+          'shelfLife': '5 - 8 hari sebelum siap matang sempurna.',
+        };
+      } else {
+        return {
+          'actionAdvice':
+              'Siap dikonsumsi langsung! Mangga sudah matang, manis, dan lembut. Sangat nikmat disajikan segar atau sebagai jus.',
+          'storage': 'Simpan di lemari es (7°C - 10°C) agar kesegaran dan rasa manisnya bertahan lebih lama.',
+          'shelfLife': '2 - 4 hari pada suhu ruang, hingga 7 hari di dalam kulkas.',
+        };
+      }
+    }
+
+    // Fallback untuk buah lain selain Apel, Pisang, dan Mangga
+    if (status.contains('mentah')) {
       return {
-        'actionAdvice': 'Jangan langsung dikonsumsi sebagai buah manis karena masih asam dan keras. Sangat cocok diolah menjadi rujak, asinan, atau sambal mangga.',
-        'storage': 'Peram di suhu ruang dalam wadah tertutup kertas atau beras untuk mempercepat kematangan alami.',
-        'shelfLife': '5 - 8 hari sebelum siap matang sempurna.',
+        'actionAdvice':
+            'Buah $fruitName masih mentah. Diamkan beberapa hari pada suhu ruang hingga matang sempurna sebelum dikonsumsi.',
+        'storage': 'Simpan di suhu ruang yang sejuk dan kering.',
+        'shelfLife': '4 - 7 hari sebelum matang.',
+      };
+    } else if (status.contains('terlalu matang')) {
+      return {
+        'actionAdvice':
+            'Buah $fruitName sudah terlalu matang. Sebaiknya segera dikonsumsi atau diolah menjadi jus/smoothie.',
+        'storage': 'Simpan di kulkas agar tidak cepat membusuk.',
+        'shelfLife': '1 - 2 hari.',
       };
     } else {
       return {
-        'actionAdvice': 'Buah sudah tidak layak konsumsi karena telah busuk atau rusak. Segera pisahkan agar tidak mencemari buah lainnya.',
-        'storage': 'Jangan dikonsumsi atau disimpan kembali.',
-        'shelfLife': 'Sudah melewati masa segar layak konsumsi.',
+        'actionAdvice':
+            'Buah $fruitName siap dikonsumsi! Nikmati dalam keadaan segar.',
+        'storage': 'Simpan di tempat sejuk atau di dalam lemari es agar kesegarannya terjaga.',
+        'shelfLife': '3 - 5 hari di dalam kulkas.',
       };
     }
   }
@@ -64,7 +173,7 @@ class PredictionScreen extends StatelessWidget {
     final effectiveHistorySaved = (args?['historySaved'] as bool?) ?? historySaved;
     final effectiveImagePath = args?['imagePath'] as String? ?? imagePath;
 
-    final advice = _getFruitAdvice(effectiveRipeness);
+    final advice = _getFruitAdvice(effectiveFruitName, effectiveRipeness);
     final theme = Theme.of(context);
 
     return Scaffold(

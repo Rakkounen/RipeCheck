@@ -5,6 +5,7 @@ class FruitPredictionModel {
   final String ripenessStatus;
   final double confidence;
   final String imagePath;
+  final String? imageBase64;
   final DateTime createdAt;
 
   FruitPredictionModel({
@@ -14,6 +15,7 @@ class FruitPredictionModel {
     required this.ripenessStatus,
     required this.confidence,
     required this.imagePath,
+    this.imageBase64,
     required this.createdAt,
   });
 
@@ -25,6 +27,7 @@ class FruitPredictionModel {
       'ripenessStatus': ripenessStatus,
       'confidence': confidence,
       'imagePath': imagePath,
+      if (imageBase64 != null) 'imageBase64': imageBase64,
       'createdAt': createdAt.toIso8601String(),
     };
   }
@@ -37,6 +40,7 @@ class FruitPredictionModel {
       ripenessStatus: map['ripenessStatus'] ?? '',
       confidence: (map['confidence'] as num?)?.toDouble() ?? 0.0,
       imagePath: map['imagePath'] ?? '',
+      imageBase64: map['imageBase64'] as String?,
       createdAt: DateTime.tryParse(map['createdAt'] ?? '') ?? DateTime.now(),
     );
   }

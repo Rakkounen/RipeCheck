@@ -193,15 +193,15 @@ class _SettingsScreenState extends State<SettingsScreen> {
             child: Column(
               children: [
                 const ListTile(
-                  leading: Icon(Icons.memory_outlined, color: AppColors.secondary),
-                  title: Text('Model TensorFlow Lite'),
-                  subtitle: Text('ripecheck_model.tflite (On-device)'),
+                  leading: Icon(Icons.cloud_done_outlined, color: AppColors.secondary),
+                  title: Text('Model AI Deteksi Buah'),
+                  subtitle: Text('Roboflow Serverless API (Online)'),
                 ),
                 const Divider(),
                 const ListTile(
                   leading: Icon(Icons.storage_outlined, color: AppColors.secondary),
                   title: Text('Penyimpanan Database'),
-                  subtitle: Text('SQLite (sqflite) per-user'),
+                  subtitle: Text('Firebase Auth & Cloud Firestore'),
                 ),
                 const Divider(),
                 ListTile(

@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
@@ -443,9 +444,11 @@ class _HomeScreenState extends State<HomeScreen> {
         clipBehavior: Clip.antiAlias,
         child: item.imagePath.isNotEmpty && File(item.imagePath).existsSync()
             ? Image.file(File(item.imagePath), fit: BoxFit.cover)
-            : const Center(
-                child: Icon(Icons.eco_outlined, color: AppColors.primary, size: 28),
-              ),
+            : (item.imageBase64 != null && item.imageBase64!.isNotEmpty)
+                ? Image.memory(base64Decode(item.imageBase64!), fit: BoxFit.cover)
+                : const Center(
+                    child: Icon(Icons.eco_outlined, color: AppColors.primary, size: 28),
+                  ),
       ),
       title: Text(
         item.fruitName,

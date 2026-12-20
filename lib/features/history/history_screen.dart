@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/material.dart';
 import '../../core/theme/app_colors.dart';
@@ -244,14 +245,24 @@ class _HistoryScreenState extends State<HistoryScreen> {
                             fit: BoxFit.cover,
                           ),
                         )
-                      : Container(
-                          padding: const EdgeInsets.all(AppSpacing.sm),
-                          decoration: const BoxDecoration(
-                            color: AppColors.surfaceMuted,
-                            borderRadius: AppRadius.smRadius,
-                          ),
-                          child: const Icon(Icons.eco_outlined, color: AppColors.primary),
-                        ),
+                      : (item.imageBase64 != null && item.imageBase64!.isNotEmpty)
+                          ? ClipRRect(
+                              borderRadius: AppRadius.smRadius,
+                              child: Image.memory(
+                                base64Decode(item.imageBase64!),
+                                width: 48,
+                                height: 48,
+                                fit: BoxFit.cover,
+                              ),
+                            )
+                          : Container(
+                              padding: const EdgeInsets.all(AppSpacing.sm),
+                              decoration: const BoxDecoration(
+                                color: AppColors.surfaceMuted,
+                                borderRadius: AppRadius.smRadius,
+                              ),
+                              child: const Icon(Icons.eco_outlined, color: AppColors.primary),
+                            ),
                   title: Text(
                     item.fruitName,
                     style: theme.textTheme.titleSmall?.copyWith(

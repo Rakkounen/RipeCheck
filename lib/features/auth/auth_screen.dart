@@ -51,6 +51,20 @@ class _AuthScreenState extends State<AuthScreen> {
           email: _emailController.text,
           password: _passwordController.text,
         );
+        await _authRepository.logout();
+
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Akun sudah terdaftar! Silakan masuk dengan akun tersebut.'),
+            backgroundColor: AppColors.primary,
+          ),
+        );
+        setState(() {
+          _isRegister = false;
+          _passwordController.clear();
+        });
+        return;
       } else {
         await _authRepository.login(
           email: _emailController.text,
@@ -60,20 +74,27 @@ class _AuthScreenState extends State<AuthScreen> {
 
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(_isRegister ? 'Akun berhasil dibuat!' : 'Berhasil masuk!'),
+        const SnackBar(
+          content: Text('Berhasil masuk!'),
           backgroundColor: AppColors.primary,
         ),
       );
       Navigator.pop(context, true); // Return true untuk reload history
     } catch (e) {
       if (!mounted) return;
+      final errorMsg = e.toString().replaceAll('Exception: ', '');
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(e.toString().replaceAll('Exception: ', '')),
+          content: Text(errorMsg),
           backgroundColor: AppColors.error,
         ),
       );
+      if (_isRegister && errorMsg.toLowerCase().contains('sudah terdaftar')) {
+        setState(() {
+          _isRegister = false;
+          _passwordController.clear();
+        });
+      }
     } finally {
       if (mounted) setState(() => _isLoading = false);
     }

@@ -42,6 +42,10 @@ dependencies:
   path_provider: ^2.1.6
   sqflite: ^2.4.5
   path: ^1.9.1
+  http: ^1.2.2
+  firebase_core: ^3.12.1
+  firebase_auth: ^5.5.1
+  cloud_firestore: ^5.6.5
 
 dev_dependencies:
   flutter_test:
@@ -70,8 +74,6 @@ flutter:
     - assets/images/
     - assets/images/onboarding/
     - assets/icons/
-    - assets/fruits/
-    - assets/models/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

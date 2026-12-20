@@ -1,6 +1,8 @@
 import 'dart:convert';
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import '../database/app_database.dart';
 import '../models/user_model.dart';
 import '../../core/utils/app_logger.dart';
 
@@ -9,17 +11,32 @@ class AuthRepository {
   factory AuthRepository() => _instance;
   AuthRepository._internal();
 
-  final AppDatabase _appDatabase = AppDatabase();
   static const String _prefCurrentUserKey = 'current_user_data';
 
   UserModel? _currentUser;
   UserModel? get currentUser => _currentUser;
   bool get isLoggedIn => _currentUser != null;
 
-  /// Memuat session user yang tersimpan di SharedPreferences
+  FirebaseAuth get _auth => FirebaseAuth.instance;
+  FirebaseFirestore get _firestore => FirebaseFirestore.instance;
+
+  /// Memuat session user yang tersimpan di FirebaseAuth / SharedPreferences
   Future<UserModel?> loadCurrentUser() async {
     if (_currentUser != null) return _currentUser;
     try {
+      final fbUser = _auth.currentUser;
+      if (fbUser != null) {
+        _currentUser = UserModel(
+          id: fbUser.uid,
+          name: fbUser.displayName ?? fbUser.email?.split('@').first ?? 'Pengguna',
+          email: fbUser.email ?? '',
+          password: '',
+          createdAt: fbUser.metadata.creationTime ?? DateTime.now(),
+        );
+        await _saveUserSession(_currentUser!);
+        return _currentUser;
+      }
+
       final prefs = await SharedPreferences.getInstance();
       final userDataStr = prefs.getString(_prefCurrentUserKey);
       if (userDataStr != null) {
@@ -32,64 +49,114 @@ class AuthRepository {
     return _currentUser;
   }
 
-  /// Pendaftaran akun baru ke database SQLite
+  Future<void> _ensureInitialized() async {
+    if (Firebase.apps.isEmpty) {
+      await Firebase.initializeApp();
+    }
+  }
+
+  /// Pendaftaran akun baru ke Firebase Authentication & Firestore
   Future<UserModel> register({
     required String name,
     required String email,
     required String password,
   }) async {
-    final db = await _appDatabase.database;
+    await _ensureInitialized();
+    try {
+      final credential = await _auth.createUserWithEmailAndPassword(
+        email: email.trim().toLowerCase(),
+        password: password,
+      );
 
-    // Cek apakah email sudah terdaftar
-    final existing = await db.query(
-      AppDatabase.tableUsers,
-      where: 'LOWER(email) = ?',
-      whereArgs: [email.trim().toLowerCase()],
-    );
+      final fbUser = credential.user!;
+      await fbUser.updateDisplayName(name.trim());
 
-    if (existing.isNotEmpty) {
-      throw Exception('Email sudah terdaftar. Silakan masuk atau gunakan email lain.');
+      final newUser = UserModel(
+        id: fbUser.uid,
+        name: name.trim(),
+        email: email.trim().toLowerCase(),
+        password: '',
+        createdAt: DateTime.now(),
+      );
+
+      // Simpan profil ringkas ke Firestore collection 'users'
+      await _firestore.collection('users').doc(fbUser.uid).set({
+        'id': newUser.id,
+        'name': newUser.name,
+        'email': newUser.email,
+        'createdAt': newUser.createdAt.toIso8601String(),
+      });
+
+      await _saveUserSession(newUser);
+      AppLogger.log('Akun baru berhasil didaftarkan ke Firebase: ${newUser.email}');
+      return newUser;
+    } on FirebaseAuthException catch (e) {
+      if (e.code == 'email-already-in-use') {
+        throw Exception('Email sudah terdaftar. Silakan masuk atau gunakan email lain.');
+      } else if (e.code == 'weak-password') {
+        throw Exception('Kata sandi terlalu lemah (minimal 6 karakter).');
+      } else if (e.code == 'invalid-email') {
+        throw Exception('Format email tidak valid.');
+      }
+      throw Exception(e.message ?? 'Gagal mendaftar akun.');
     }
-
-    final newUser = UserModel(
-      id: DateTime.now().millisecondsSinceEpoch.toString(),
-      name: name.trim(),
-      email: email.trim().toLowerCase(),
-      password: password,
-      createdAt: DateTime.now(),
-    );
-
-    await db.insert(AppDatabase.tableUsers, newUser.toMap());
-    await _saveUserSession(newUser);
-    AppLogger.log('Akun baru berhasil didaftarkan: ${newUser.email}');
-    return newUser;
   }
 
-  /// Masuk dengan email dan kata sandi
+  /// Masuk dengan email dan kata sandi menggunakan Firebase Authentication
   Future<UserModel> login({
     required String email,
     required String password,
   }) async {
-    final db = await _appDatabase.database;
-    final List<Map<String, dynamic>> results = await db.query(
-      AppDatabase.tableUsers,
-      where: 'LOWER(email) = ? AND password = ?',
-      whereArgs: [email.trim().toLowerCase(), password],
-    );
+    await _ensureInitialized();
+    try {
+      final credential = await _auth.signInWithEmailAndPassword(
+        email: email.trim().toLowerCase(),
+        password: password,
+      );
 
-    if (results.isEmpty) {
-      throw Exception('Email atau kata sandi tidak sesuai.');
+      final fbUser = credential.user!;
+      String displayName = fbUser.displayName ?? '';
+
+      if (displayName.isEmpty) {
+        try {
+          final doc = await _firestore.collection('users').doc(fbUser.uid).get();
+          displayName = (doc.data()?['name'] as String?) ?? '';
+        } catch (_) {}
+      }
+
+      if (displayName.isEmpty) {
+        displayName = fbUser.email?.split('@').first ?? 'Pengguna';
+      }
+
+      final user = UserModel(
+        id: fbUser.uid,
+        name: displayName,
+        email: fbUser.email ?? email.trim().toLowerCase(),
+        password: '',
+        createdAt: fbUser.metadata.creationTime ?? DateTime.now(),
+      );
+
+      await _saveUserSession(user);
+      AppLogger.log('User berhasil masuk via Firebase: ${user.email}');
+      return user;
+    } on FirebaseAuthException catch (e) {
+      if (e.code == 'user-not-found' ||
+          e.code == 'wrong-password' ||
+          e.code == 'invalid-credential') {
+        throw Exception('Email atau kata sandi tidak sesuai.');
+      } else if (e.code == 'invalid-email') {
+        throw Exception('Format email tidak valid.');
+      }
+      throw Exception(e.message ?? 'Gagal masuk ke akun.');
     }
-
-    final user = UserModel.fromMap(results.first);
-    await _saveUserSession(user);
-    AppLogger.log('User berhasil masuk: ${user.email}');
-    return user;
   }
 
   /// Keluar dari akun (logout)
   Future<void> logout() async {
     _currentUser = null;
+    try {
+      await _auth.signOut();
+    } catch (_) {}
     final prefs = await SharedPreferences.getInstance();
     await prefs.remove(_prefCurrentUserKey);
     AppLogger.log('User berhasil logout');
@@ -101,4 +168,3 @@ class AuthRepository {
     await prefs.setString(_prefCurrentUserKey, jsonEncode(user.toMap()));
   }
 }
-

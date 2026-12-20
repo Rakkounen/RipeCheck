@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "242240507282",
+    "project_id": "ripecheck-b5944",
+    "storage_bucket": "ripecheck-b5944.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:242240507282:android:e8fb3ba0997a218783454b",
+        "android_client_info": {
+          "package_name": "com.example.project_mobile"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCGE8VkpxN8BRLTaN2mI2rP1GO3E9cYC2M"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
